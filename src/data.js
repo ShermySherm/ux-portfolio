@@ -39,7 +39,7 @@ const gfmSections = [
     ['Easier to scan', 'We broke up dense tables with icons, status indicators, and white space. We borrowed patterns from PowerPoint and Excel.', 'The Army already uses both every day, so the patterns felt familiar.'],
     ['Audit trail', 'We added a history for each requirement showing who touched it, when, and what they did.', 'It became key for accountability and for handoffs between roles.'],
     ['Excel export', 'We kept Excel export throughout.', 'The client required it, and Excel is built into how the Army works.'],
-    ['Accessible by design', 'I made sure the designs met Section 508 and WCAG.', 'Federal systems have to be accessible to everyone who uses them.'],
+    ['Accessible by design', 'I made sure the designs met Section 508 and WCAG.', 'These systems have to be accessible to everyone who uses them.'],
   ] } },
   { id: 'details', title: 'Requirement details', subs: [
     { id: 'details-before', title: 'Before', paras: [
@@ -347,10 +347,10 @@ const ielSections = [
 // "id" becomes the URL (#gfm). Keep it short, lowercase, no spaces.
 // Add "sections" to a project to give it its own case study content (see below).
 export const projects = [
-  { id: 'leaf', title: 'LEAF', hook: 'Digitizing paper request forms for the VA', industry: 'Federal, VA', role: 'UX Designer', team: 'Me as the UX designer, 3 developers, QA, a business analyst', time: '3 weeks', tools: 'Mural, Penpot', status: 'Built, awaiting release', outcome: 'First visual redesign in years. All 4 test users finished every task. Built, awaiting release', credits: null, sections: leafSections },
-  { id: 'gfm', title: 'GFM Sourcing', hook: 'Army tool for matching units to deployment requirements', industry: 'Federal, DoD/Army', role: 'Design Lead', team: '2 UX designers, a business analyst, a project manager, developers, SMEs', time: '1+ year, ongoing', tools: 'Axure, Miro, pen and paper', status: 'Shipped', outcome: 'Shipped, replacing a 15-year-old system', credits: null, sections: gfmSections },
-  { id: 'ecop', title: 'ECOP 2.0', hook: 'Army system for requesting equipment for deployments', industry: 'Federal, DoD/Army', role: 'UX Designer, research support', team: 'A UX lead, 2 UX designers, a UX researcher, a project manager, business analysts, SMEs, developers', time: '1 year', tools: 'Miro, Axure', status: 'Shipped', outcome: 'Launched in 2024, after seven years of failed attempts', credits: null, sections: ecopSections },
-  { id: 'elp', title: 'Engaged Learning Project', hook: 'Research for a university data tracking system', industry: 'Higher education', role: 'UX Researcher', team: '3 researchers, including me', time: '1 month', tools: 'Condens, Miro, Zoom', methods: 'User interviews, contextual inquiry, inductive coding, affinity mapping, theming, insight synthesis', status: 'Research delivered, project ended', outcome: 'Research report and recommendations delivered', credits: null, sections: ielSections },
+  { id: 'leaf', title: 'LEAF', hook: 'Digitizing paper request forms for the VA', users: 'VA staff', role: 'UX Design', team: 'Me as the UX designer, 3 developers, QA, a business analyst', time: '3 weeks', tools: 'Mural, Penpot', status: 'Built, awaiting release', outcome: 'First visual redesign in years. All 4 test users finished every task. Built, awaiting release', credits: null, sections: leafSections },
+  { id: 'gfm', title: 'GFM Sourcing', hook: 'Army tool for matching units to deployment requirements', users: 'Planners at Army Forces Command', role: 'UX Design (Lead)', team: '2 UX designers, a business analyst, a project manager, developers, SMEs', time: '1+ year, ongoing', tools: 'Axure, Miro, pen and paper', status: 'Shipped', outcome: 'Shipped, replacing a 15-year-old system', credits: null, sections: gfmSections },
+  { id: 'ecop', title: 'ECOP 2.0', hook: 'Army system for requesting equipment for deployments', users: 'Army units and approvers', role: 'UX Design, UX Research', team: 'A UX lead, 2 UX designers, a UX researcher, a project manager, business analysts, SMEs, developers', time: '1 year', tools: 'Miro, Axure', status: 'Shipped', outcome: 'Launched in 2024, after seven years of failed attempts', credits: null, sections: ecopSections },
+  { id: 'elp', title: 'Engaged Learning Project', hook: 'Research for a university data tracking system', users: 'Faculty, staff, students', role: 'UX Research', team: '3 researchers, including me', time: '1 month', tools: 'Condens, Miro, Zoom', methods: 'User interviews, contextual inquiry, inductive coding, affinity mapping, theming, insight synthesis', status: 'Research delivered, project ended', outcome: 'Research report and recommendations delivered', credits: null, sections: ielSections },
 ]
 
 // ---------- Default case study template ----------
@@ -389,7 +389,7 @@ export const about = {
   ],
   groups: [
     { title: 'How I help', open: true, items: ['Modernization', 'Design systems', 'Accessible/Section 508 design', 'Research and data analysis', 'Usability and user tests', 'Wireframes and prototypes', 'UX evaluation', 'Workshop facilitation'] },
-    { title: 'Industries I’ve worked in', items: ['Federal contracting, DoD/Army', 'Federal contracting, VA', 'Manufacturing', 'Finance and fintech', 'Insurance'] },
+    { title: 'Industries I’ve worked in', items: ['Defense', 'Veterans services', 'Manufacturing', 'Finance and fintech', 'Insurance'] },
     { title: 'Projects I’ve been part of', items: ['Legacy system modernization', 'Enterprise applications', 'Paper-to-digital process automation', 'Driver check-in systems for manufacturing facilities', 'Core banking systems', 'Production support and issue triage', 'Insurance database systems'] },
   ],
   skills: [

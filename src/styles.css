@@ -1,7 +1,5 @@
-:root{--bg:#fff;--tx:#2b2b2a;--mu:#787774;--bd:#e3e2e0;--lab:#f7f6f3;--tg:#efeeec;--hv:#f1f1ef;--ln:#c9c8c5;
+:root{color-scheme:light;--bg:#fff;--tx:#2b2b2a;--mu:#787774;--bd:#e3e2e0;--lab:#f7f6f3;--tg:#efeeec;--hv:#f1f1ef;--ln:#c9c8c5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--tx:#ececeb;--mu:#9b9a97;--bd:#373737;--lab:#202020;--tg:#2a2a2a;--hv:#262626;--ln:#555;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#191919;--tx:#ececeb;--mu:#9b9a97;--bd:#373737;--lab:#202020;--tg:#2a2a2a;--hv:#262626;--ln:#555;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -46,18 +44,18 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2f7dd1;outline-offset:2
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 @media (max-width:600px){main{padding:32px 18px 72px}.props th{white-space:normal}}
+/* Project cards, used at every width */
+.list{border:0}
+.list thead{display:none}
+.list,.list tbody,.list tr,.list td{display:block;width:100%}
+.list tr{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.list tr:hover{background:var(--hv)}
+.list td{border:0;padding:0}
+.list td:first-child{padding-bottom:10px;font-size:16px}
+.list td:first-child small{font-size:14px;margin-top:4px}
+.list td:not(:first-child){display:flex;gap:12px;font-size:14px;padding:3px 0}
+.list td:not(:first-child)::before{content:attr(data-label);flex:0 0 88px;color:var(--mu)}
 @media (max-width:640px){
-  .list{border:0}
-  .list thead{display:none}
-  .list,.list tbody,.list tr,.list td{display:block;width:100%}
-  .list tr{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
-  .list tr:hover{background:var(--hv)}
-  .list td{border:0;padding:0}
-  .list td:first-child{padding-bottom:10px;font-size:16px}
-  .list td:first-child small{font-size:14px;margin-top:4px}
-  .list td:not(:first-child){display:flex;gap:12px;font-size:14px;padding:3px 0}
-  .list td:not(:first-child)::before{content:attr(data-label);flex:0 0 72px;color:var(--mu)}
-  .list td[data-label="Timeline"]{display:none}
   .tabs a{padding:8px 12px}
   h2{font-size:24px;margin-top:44px}
 }
