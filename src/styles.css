@@ -2,7 +2,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 main{max-width:740px;margin:0 auto;padding:48px 24px 96px}
 h1{font-size:clamp(32px,6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 28px;font-weight:700}
 h2{font-size:28px;letter-spacing:-.01em;margin:56px 0 12px;font-weight:700}
@@ -13,11 +13,17 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}li{margin:4px 0}
 table{border-collapse:collapse;width:100%;font-size:15px;border:1px solid var(--bd)}
 th,td{border:1px solid var(--bd);padding:9px 14px;text-align:left;vertical-align:top}
 .props th{background:var(--lab);width:30%;font-weight:600;white-space:nowrap}
-.list thead th{background:var(--lab);font-weight:600;color:var(--mu);font-size:14px}
+.list{outline:1px solid #000;outline-offset:-1px;font-size:13px}
+.list th,.list td{border-color:#000}
+.list thead th{background:#2b2b2a;color:#fff;border-color:#5a5a58}
+.grid{outline:1px solid #000;outline-offset:-1px;font-size:13px}
+.grid th,.grid td{border-color:#000}
+.grid thead th,.props.grid th{background:#2b2b2a;color:#fff;border-color:#5a5a58}
+.list thead th{font-weight:600;font-size:14px}
 .list tbody tr{cursor:pointer}.list tbody tr:hover{background:var(--hv)}
 .list td:first-child a{color:var(--tx);font-weight:600;text-decoration:none;border-bottom:1px solid var(--ln)}
 .list td small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
-details{background:var(--tg);border-radius:6px;margin:20px 0;padding:8px 14px}
+details{background:#eceef1;border-radius:6px;margin:20px 0;padding:8px 14px}
 summary{cursor:pointer;font-weight:600;font-size:18px;padding:2px 0}
 details[open] summary{margin-bottom:8px}
 details p,details ul{font-size:15px}
@@ -44,18 +50,17 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2f7dd1;outline-offset:2
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 @media (max-width:600px){main{padding:32px 18px 72px}.props th{white-space:normal}}
-/* Project cards, used at every width */
-.list{border:0}
-.list thead{display:none}
-.list,.list tbody,.list tr,.list td{display:block;width:100%}
-.list tr{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
-.list tr:hover{background:var(--hv)}
-.list td{border:0;padding:0}
-.list td:first-child{padding-bottom:10px;font-size:16px}
-.list td:first-child small{font-size:14px;margin-top:4px}
-.list td:not(:first-child){display:flex;gap:12px;font-size:14px;padding:3px 0}
-.list td:not(:first-child)::before{content:attr(data-label);flex:0 0 88px;color:var(--mu)}
 @media (max-width:640px){
+  .list{border:0;outline:0}
+  .list thead{display:none}
+  .list,.list tbody,.list tr,.list td{display:block;width:100%}
+  .list tr{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+  .list tr:hover{background:var(--hv)}
+  .list td{border:0;padding:0}
+  .list td:first-child{padding-bottom:10px;font-size:16px}
+  .list td:first-child small{font-size:14px;margin-top:4px}
+  .list td:not(:first-child){display:flex;gap:12px;font-size:14px;padding:3px 0}
+  .list td:not(:first-child)::before{content:attr(data-label);flex:0 0 88px;color:var(--mu)}
   .tabs a{padding:8px 12px}
   h2{font-size:24px;margin-top:44px}
 }

@@ -5,7 +5,7 @@ export default function About() {
   return (
     <>
       <div className="wrap">
-        <table className="props">
+        <table className="props grid">
           <tbody>
             {about.details.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}
             <tr><th>Email</th><td><CopyEmail /></td></tr>
@@ -34,7 +34,7 @@ export default function About() {
 
       <h2>Skills and tools</h2>
       <div className="wrap">
-        <table>
+        <table className="grid">
           <thead><tr><th>Area</th><th>What I do</th></tr></thead>
           <tbody>{about.skills.map(([a, w]) => <tr key={a}><td>{a}</td><td>{w}</td></tr>)}</tbody>
         </table>
@@ -50,7 +50,6 @@ export default function About() {
       <h2>Education and certifications</h2>
       <ul>{about.education.map((e) => <li key={e}>{e}</li>)}</ul>
 
-      {about.outside && <details><summary>Outside of work</summary><p>{about.outside}</p></details>}
     </>
   )
 }
