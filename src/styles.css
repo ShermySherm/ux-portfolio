@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#fff;--tx:#2b2b2a;--mu:#787774;--bd:#e3e2e0;--lab:#f7f6f3;--tg:#efeeec;--hv:#f1f1ef;--ln:#c9c8c5;
+:root{color-scheme:light;--bg:#fff;--tx:#2b2b2a;--mu:#787774;--bd:#e3e2e0;--lab:#f7f6f3;--tg:#efeeec;--hv:#eceef1;--ln:#c9c8c5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -100,3 +100,9 @@ button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 .lb-cap{color:#e8e8e6;font-size:14px;text-align:center;margin-top:10px;max-width:760px;display:flex;flex-direction:column;gap:2px}
 .lb-cap small{color:#a8a7a4;font-size:12px}
 @media (max-width:640px){.lb{padding:48px 8px 8px}.lb-btn{width:36px;height:36px}}
+
+::selection{background:#fed84d;color:#000}
+.list tbody td{background:#fff}
+.list .hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 3px;margin:0 -3px}
+.list tbody tr:hover .hl{background:#000;color:#fff;border-color:#fff}
+.list tbody tr:hover small{color:#fff}

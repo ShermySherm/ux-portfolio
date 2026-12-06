@@ -10,8 +10,8 @@ export default function ProjectTable() {
         <tbody>
           {projects.map((p) => (
             <tr key={p.id} onClick={() => (location.hash = p.id)}>
-              <td><a href={`#${p.id}`}>{p.title}</a>{p.hook && <small>{p.hook}</small>}</td>
-              <td data-label="Designed for">{p.users}</td><td data-label="Role">{p.role}</td><td data-label="Timeline">{p.time}</td><td data-label="Outcome">{p.outcome}</td>
+              <td><a className="hl" href={`#${p.id}`}>{p.title}</a>{p.hook && <small><span className="hl">{p.hook}</span></small>}</td>
+              <td data-label="Designed for"><span className="hl">{p.users}</span></td><td data-label="Role"><span className="hl">{p.role}</span></td><td data-label="Timeline"><span className="hl">{p.time}</span></td><td data-label="Outcome"><span className="hl">{p.outcome}</span></td>
             </tr>
           ))}
         </tbody>

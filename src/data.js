@@ -6,7 +6,7 @@
 export const intro = {
   name: 'Sarah Sherman',
   blurb:
-    'I’m a UX designer specializing in modernization. I combine research and design to understand how people really work and build tools that fit.',
+    'I’m a Senior UX Designer with 7 years of experience making complex systems less frustrating to use.',
 }
 
 // ---------- GFM Sourcing case study ----------
@@ -347,7 +347,7 @@ const ielSections = [
 // "id" becomes the URL (#gfm). Keep it short, lowercase, no spaces.
 // Add "sections" to a project to give it its own case study content (see below).
 export const projects = [
-  { id: 'leaf', title: 'LEAF', hook: 'Digitizing paper request forms for the VA', users: 'VA staff', role: 'UX Design', team: 'Me as the UX designer, 3 developers, QA, a business analyst', time: '3 weeks', tools: 'Mural, Penpot', status: 'Built, awaiting release', outcome: 'First visual redesign in years. All 4 test users finished every task. Built, awaiting release', credits: null, sections: leafSections },
+  { id: 'leaf', title: 'LEAF', hook: 'Application for digitizing paper processes', users: 'VA staff', role: 'UX Design', team: 'Me as the UX designer, 3 developers, QA, a business analyst', time: '3 weeks', tools: 'Mural, Penpot', status: 'Built, awaiting release', outcome: 'First visual redesign in years. All 4 test users finished every task. Built, awaiting release', credits: null, sections: leafSections },
   { id: 'gfm', title: 'GFM Sourcing', hook: 'Army tool for matching units to deployment requirements', users: 'Planners at Army Forces Command', role: 'UX Design (Lead)', team: '2 UX designers, a business analyst, a project manager, developers, SMEs', time: '1+ year, ongoing', tools: 'Axure, Miro, pen and paper', status: 'Shipped', outcome: 'Shipped, replacing a 15-year-old system', credits: null, sections: gfmSections },
   { id: 'ecop', title: 'ECOP 2.0', hook: 'Army system for requesting equipment for deployments', users: 'Army units and approvers', role: 'UX Design, UX Research', team: 'A UX lead, 2 UX designers, a UX researcher, a project manager, business analysts, SMEs, developers', time: '1 year', tools: 'Miro, Axure', status: 'Shipped', outcome: 'Launched after seven years of failed attempts', credits: null, sections: ecopSections },
   { id: 'elp', title: 'Engaged Learning Project', hook: 'Research for a university data tracking system', users: 'Faculty, staff, students', role: 'UX Research', team: '3 researchers, including me', time: '1 month', tools: 'Condens, Miro, Zoom', methods: 'User interviews, contextual inquiry, inductive coding, affinity mapping, theming, insight synthesis', status: 'Research delivered, project ended', outcome: 'Research report and recommendations delivered', credits: null, sections: ielSections },
