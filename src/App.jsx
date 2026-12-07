@@ -3,6 +3,7 @@ import { intro, projects } from './data'
 import Tabs from './components/Tabs'
 import ProjectTable from './components/ProjectTable'
 import About from './components/About'
+import CodeWork from './components/CodeWork'
 import CaseStudy from './components/CaseStudy'
 
 const getHash = () => location.hash.slice(1) || 'home'
@@ -23,7 +24,7 @@ export default function App() {
   }, [])
 
   const i = projects.findIndex((p) => p.id === route)
-  const tab = route === 'about' ? 'about' : 'home'
+  const tab = route === 'about' ? 'about' : route === 'code' ? 'code' : 'home'
 
   // Case studies open at the top; Work and About restore where you were.
   useLayoutEffect(() => {
@@ -31,7 +32,7 @@ export default function App() {
   }, [route])
 
   useEffect(() => {
-    document.title = `${i >= 0 ? projects[i].title : tab === 'about' ? 'About' : 'Work'} – ${intro.name}`
+    document.title = `${i >= 0 ? projects[i].title : tab === 'about' ? 'About' : tab === 'code' ? 'Code' : 'UX Work'} – ${intro.name}`
   }, [route])
 
   return (
@@ -43,7 +44,7 @@ export default function App() {
           <h1>Hi, I’m {intro.name}.</h1>
           <p className="lead">{intro.blurb}</p>
           <Tabs active={tab} />
-          {tab === 'about' ? <About /> : <ProjectTable />}
+          {tab === 'about' ? <About /> : tab === 'code' ? <CodeWork /> : <ProjectTable />}
         </>
       )}
     </main>

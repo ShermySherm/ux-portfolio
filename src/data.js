@@ -411,3 +411,10 @@ export const about = {
   ],
   outside: 'You can usually find me at CrossFit, in the kitchen baking, or in the garden. This year I grew sweet potatoes.',
 }
+
+// ---------- Code projects ----------
+export const codeProjects = [
+  { id: 'calculator', title: 'JavaScript Calculator', hook: 'A working calculator that does basic arithmetic', stack: 'HTML, CSS, JavaScript', year: '2019', code: 'https://github.com/ShermySherm/js_calculator' },
+  { id: 'tictactoe', title: 'React Tic Tac Toe', hook: 'Tic tac toe from the React documentation tutorial', stack: 'React', year: '2025', code: 'https://github.com/ShermySherm/react_tictactoe' },
+  { id: 'bst', title: 'Set with a Binary Search Tree', hook: 'A set data structure built on a binary search tree, from a college course', stack: 'C++', year: '2019', code: 'https://github.com/ShermySherm/Set-with-BST' },
+]
