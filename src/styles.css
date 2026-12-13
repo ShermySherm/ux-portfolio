@@ -117,7 +117,7 @@ button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 .list.code .demo-row td{padding:0}
 .list.code .demo-row iframe{display:block;width:100%;height:480px;border:0;background:#fff}
 @media (max-width:640px){.list.code tr.demo-row{padding:0;overflow:hidden}.list.code .demo-row iframe{height:440px}}
-@media (max-width:640px){.list.code .demo-row iframe[style]{height:260px!important}}
+
 
 .list.code .btns{display:flex;flex-wrap:wrap;gap:8px}
 .list.code .btn{all:unset;box-sizing:border-box;cursor:pointer;background:#eceef1;color:#000;font:inherit;font-size:13px;padding:5px 12px;border-radius:4px;text-decoration:none;white-space:nowrap}
@@ -129,3 +129,5 @@ button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 .list.code .demo-x:hover{background:#fed84d}
 .list.code .btn:active,.list.code tr:hover .btn:active{background:#e8c030;color:#000}
 .list.code .btn[aria-expanded="true"],.list.code tr:hover .btn[aria-expanded="true"],.list.code .btn[aria-expanded="true"]:hover{background:#000;color:#fff}
+.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:470px}
+@media (max-width:640px){.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:760px}}

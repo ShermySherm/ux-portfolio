@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 24px 16px;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+h2{font-size:14px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input{font:inherit;width:84px;padding:5px 8px;border:1px solid #000;border-radius:4px;background:#fff;color:#000}
+button{font:inherit;font-size:13px;background:#eceef1;color:#000;border:0;border-radius:4px;padding:5px 12px;cursor:pointer}
+button:hover{background:#fed84d}button:active{background:#e8c030}
+button:focus-visible,input:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
+.vals{min-height:44px;padding:8px 10px;background:#eceef1;border-radius:4px;word-break:break-word}
+.vals small{display:block;color:#5a5a58}
+.ops{margin-top:16px}.ops h2{margin-top:4px}
+.out{margin-top:10px;padding:8px 10px;border:1px solid #000;border-radius:4px;min-height:40px;word-break:break-word}
+.note{margin:12px 0 0;font-size:12px;color:#5a5a58}
+@media (max-width:560px){.sets{grid-template-columns:1fr}body{padding:16px}}
+</style></head><body>
+<div class="sets" id="sets"></div>
+<div class="ops"><h2>Operations on A and B</h2>
+<div class="row">
+<button data-op="0">Union</button><button data-op="1">Intersection</button><button data-op="2">A minus B</button><button data-op="3">Symmetric difference</button>
+</div>
+<div class="row">
+<button data-test="0">Disjoint?</button><button data-test="1">A subset of B?</button><button data-test="2">A superset of B?</button>
+</div>
+<div class="out" id="out" aria-live="polite">Add numbers to A and B, then pick an operation.</div></div>
+<p class="note">This is my C++ Set and binary search tree, compiled to WebAssembly and running in your browser.</p>
+<script>
+const b64="__WASM__";
+const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+const wasi={wasi_snapshot_preview1:{fd_close:()=>0,fd_seek:()=>0,fd_write:()=>0}};
+WebAssembly.instantiate(bin,wasi).then(({instance:i})=>{
+  const e=i.exports; if(e._initialize)e._initialize();
+  const str=p=>{const m=new Uint8Array(e.memory.buffer);let s='';while(m[p])s+=String.fromCharCode(m[p++]);return s};
+  const out=document.getElementById('out');
+  const show=t=>{out.textContent=t};
+  const fmt=s=>'{ '+s+' }';
+  function render(w){
+    document.getElementById('v'+w).innerHTML=(e.set_size(w)?fmt(str(e.set_values(w))):'{ }')+'<small>size '+e.set_size(w)+'</small>';
+  }
+  const root=document.getElementById('sets');
+  ['A','B'].forEach((name,w)=>{
+    const d=document.createElement('div');
+    d.innerHTML='<h2>Set '+name+'</h2><div class="row"><input type="number" step="1" aria-label="Number for set '+name+'" id="i'+w+'"><button data-a="add">Add</button><button data-a="remove">Remove</button><button data-a="contains">Contains?</button><button data-a="clear">Clear</button></div><div class="vals" id="v'+w+'"></div>';
+    root.appendChild(d);
+    const inp=d.querySelector('input');
+    const val=()=>{const n=parseInt(inp.value,10);return Number.isFinite(n)?n:null};
+    d.addEventListener('click',ev=>{
+      const a=ev.target.dataset&&ev.target.dataset.a; if(!a)return;
+      if(a==='clear'){e.set_clear(w);render(w);show('Cleared set '+name+'.');return}
+      const n=val(); if(n===null){show('Type a whole number first.');inp.focus();return}
+      if(a==='add'){e.set_add(w,n);show('Added '+n+' to '+name+'.')}
+      if(a==='remove'){const had=e.set_contains(w,n);e.set_remove(w,n);show(had?'Removed '+n+' from '+name+'.':n+' is not in '+name+'.')}
+      if(a==='contains'){show(n+(e.set_contains(w,n)?' is in ':' is not in ')+name+'.')}
+      render(w);inp.select();
+    });
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){d.querySelector('[data-a=add]').click()}});
+    render(w);
+  });
+  const names=['Union','Intersection','A minus B','Symmetric difference'];
+  const tests=['A and B are disjoint','A is a subset of B','A is a superset of B'];
+  document.querySelector('.ops').addEventListener('click',ev=>{
+    const t=ev.target.dataset;
+    if(t.op!==undefined){const s=str(e.set_op(+t.op));show(names[+t.op]+': '+(s?fmt(s):'{ }'))}
+    if(t.test!==undefined){show(tests[+t.test]+': '+(e.set_test(+t.test)?'yes':'no'))}
+  });
+});
+</script></body></html>
