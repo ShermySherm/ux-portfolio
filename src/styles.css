@@ -129,5 +129,5 @@ button:focus-visible{outline:2px solid #2f7dd1;outline-offset:2px}
 .list.code .demo-x:hover{background:#fed84d}
 .list.code .btn:active,.list.code tr:hover .btn:active{background:#e8c030;color:#000}
 .list.code .btn[aria-expanded="true"],.list.code tr:hover .btn[aria-expanded="true"],.list.code .btn[aria-expanded="true"]:hover{background:#000;color:#fff}
-.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:470px}
-@media (max-width:640px){.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:760px}}
+.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:920px}
+@media (max-width:640px){.list.code .demo-row iframe.demo-tictactoe{height:260px}.list.code .demo-row iframe.demo-bst{height:1330px}}

@@ -2,7 +2,9 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:20px 24px 16px;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff}
-.sets{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.intro{padding-right:30px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #d5d8dd}
+.intro p{margin:0 0 8px}.intro .try{margin:12px 0 0}.intro ol{margin:6px 0 12px;padding-left:22px}.intro li{margin-bottom:2px}
+.sets{display:grid;grid-template-columns:1fr;gap:18px}
 h2{font-size:14px;margin:0 0 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 input{font:inherit;width:84px;padding:5px 8px;border:1px solid #000;border-radius:4px;background:#fff;color:#000}
@@ -15,17 +17,30 @@ button:focus-visible,input:focus-visible{outline:2px solid #2f7dd1;outline-offse
 .out{margin-top:10px;padding:8px 10px;border:1px solid #000;border-radius:4px;min-height:40px;word-break:break-word}
 .note{margin:12px 0 0;font-size:12px;color:#5a5a58}
 @media (max-width:560px){.sets{grid-template-columns:1fr}body{padding:16px}}
+#tip{position:fixed;z-index:10;max-width:230px;padding:6px 9px;background:#000;color:#fff;font-size:12px;line-height:1.4;border-radius:4px;pointer-events:none;display:none}
 </style></head><body>
+<div class="intro">
+<p><b>A set</b> is a collection of numbers with no repeats. Adding a number that is already there changes nothing (adding 5 to { 2, 5, 9 } leaves { 2, 5, 9 }).</p>
+<p><b>A binary search tree</b> stores numbers so smaller ones go left and larger ones go right. That makes finding a number fast. My set keeps its numbers in a binary search tree, so every add, remove and lookup goes through the tree.</p>
+<p class="try"><b>Let’s try it</b></p>
+<ol>
+<li>Type a whole number and click Add. Add a few numbers to Set A and a few to Set B.</li>
+<li>Type a number and click Check if in Set A to see if it is there, or Remove to take it out.</li>
+<li>Click an operation under Operations to compare A and B.</li>
+</ol>
+<div class="row"><button id="ex">Fill with example</button></div>
+</div>
 <div class="sets" id="sets"></div>
 <div class="ops"><h2>Operations on A and B</h2>
 <div class="row">
-<button data-op="0">Union</button><button data-op="1">Intersection</button><button data-op="2">A minus B</button><button data-op="3">Symmetric difference</button>
+<button data-op="0" data-tip="All numbers that are in A, in B, or in both." aria-description="All numbers that are in A, in B, or in both.">Union</button><button data-op="1" data-tip="Only the numbers that are in both A and B." aria-description="Only the numbers that are in both A and B.">Intersection</button><button data-op="2" data-tip="The numbers in A that are not in B." aria-description="The numbers in A that are not in B.">A minus B</button><button data-op="3" data-tip="The numbers in A or B, but not in both." aria-description="The numbers in A or B, but not in both.">Symmetric difference</button>
 </div>
 <div class="row">
-<button data-test="0">Disjoint?</button><button data-test="1">A subset of B?</button><button data-test="2">A superset of B?</button>
+<button data-test="0" data-tip="Do A and B have no numbers in common?" aria-description="Do A and B have no numbers in common?">Disjoint?</button><button data-test="1" data-tip="Is every number in A also in B?" aria-description="Is every number in A also in B?">A subset of B?</button><button data-test="2" data-tip="Is every number in B also in A?" aria-description="Is every number in B also in A?">A superset of B?</button>
 </div>
 <div class="out" id="out" aria-live="polite">Add numbers to A and B, then pick an operation.</div></div>
 <p class="note">This is my C++ Set and binary search tree, compiled to WebAssembly and running in your browser.</p>
+<div id="tip" role="tooltip"></div>
 <script>
 const b64="__WASM__";
 const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
@@ -42,7 +57,7 @@ WebAssembly.instantiate(bin,wasi).then(({instance:i})=>{
   const root=document.getElementById('sets');
   ['A','B'].forEach((name,w)=>{
     const d=document.createElement('div');
-    d.innerHTML='<h2>Set '+name+'</h2><div class="row"><input type="number" step="1" aria-label="Number for set '+name+'" id="i'+w+'"><button data-a="add">Add</button><button data-a="remove">Remove</button><button data-a="contains">Contains?</button><button data-a="clear">Clear</button></div><div class="vals" id="v'+w+'"></div>';
+    d.innerHTML='<h2>Set '+name+'</h2><div class="row"><input type="number" step="1" aria-label="Number for set '+name+'" id="i'+w+'"><button data-a="add">Add</button><button data-a="remove">Remove</button><button data-a="contains">Check if in Set '+name+'</button><button data-a="clear">Clear Set '+name+'</button></div><div class="vals" id="v'+w+'"></div>';
     root.appendChild(d);
     const inp=d.querySelector('input');
     const val=()=>{const n=parseInt(inp.value,10);return Number.isFinite(n)?n:null};
@@ -58,6 +73,27 @@ WebAssembly.instantiate(bin,wasi).then(({instance:i})=>{
     inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){d.querySelector('[data-a=add]').click()}});
     render(w);
   });
+  document.getElementById('ex').addEventListener('click',()=>{
+    [0,1].forEach(w=>{const v=str(e.set_values(w));if(v)v.split(', ').forEach(x=>e.set_remove(w,+x))});
+    [1,3,4,5,8].forEach(n=>e.set_add(0,n));[4,8,9,10].forEach(n=>e.set_add(1,n));
+    render(0);render(1);show('Filled A with 1, 3, 4, 5, 8 and B with 4, 8, 9, 10. Now try an operation.');
+  });
+  const tip=document.getElementById('tip');
+  function showTip(el){
+    tip.textContent=el.dataset.tip;tip.style.display='block';
+    const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left),window.innerWidth-w-8);
+    let y=r.top-h-6; if(y<4)y=r.bottom+6;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  }
+  const hideTip=()=>{tip.style.display='none'};
+  document.querySelectorAll('[data-tip]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>showTip(el));
+    el.addEventListener('focus',()=>showTip(el));
+    el.addEventListener('mouseleave',hideTip);
+    el.addEventListener('blur',hideTip);
+  });
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hideTip()});
   const names=['Union','Intersection','A minus B','Symmetric difference'];
   const tests=['A and B are disjoint','A is a subset of B','A is a superset of B'];
   document.querySelector('.ops').addEventListener('click',ev=>{
